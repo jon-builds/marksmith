@@ -21,13 +21,12 @@ Marksmith sits in your menu bar and watches the clipboard. When it detects Markd
 - **Smart skip** — Ignores clipboard content that already has rich formatting (copied from web, docs, etc.)
 - **Configurable sensitivity** — Adjust detection threshold from aggressive (1) to conservative (5)
 - **Font size control** — Choose Small (12px), Medium (14px), or Large (18px) output
-- **Conversion notifications** — Optional system notifications when Markdown is detected and converted
 - **Launch at Login** — Optional auto-start via SMAppService
 - **Lightweight** — <1% CPU with 0.5s polling interval
 
 ## Requirements
 
-- macOS 13.0 (Ventura) or later
+- macOS 14.0 (Sonoma) or later
 - Xcode 15+ (for building from source)
 
 ---
@@ -56,9 +55,11 @@ Click the menu bar icon to open the dropdown:
 
 | Item | Shortcut | Description |
 |------|----------|-------------|
-| **Enabled / Disabled** | `⌘E` | Toggle active monitoring on and off. |
-| **Conversions count** | — | Number of conversions performed this session. |
+| **Marksmith** switch | — | Toggle active monitoring on and off. |
+| **Conversions:** | — | Number of conversions performed this session ("No conversions yet" until the first one). |
 | **Last:** | — | Relative time of the most recent conversion. |
+| **About Marksmith** | — | Open the About window. |
+| **Send Feedback...** | — | Open a feedback email in your mail app. |
 | **Settings...** | `⌘,` | Open the Settings window. |
 | **Quit Marksmith** | `⌘Q` | Exit the app. |
 
@@ -73,7 +74,6 @@ The Settings window uses a sidebar layout with three tabs.
 - **Enable Marksmith** — Master on/off switch. Mirrored by the menu bar toggle.
 - **Launch at Login** — Registers Marksmith as a login item via `SMAppService`.
 - **Include RTF Format** — When enabled, the clipboard is written with both HTML and RTF. See [RTF vs HTML](#rtf-vs-html).
-- **Notify on Conversion** — Shows a macOS notification each time Markdown is detected and converted. Triggers the standard system permission prompt on first enable.
 - **Output Font Size** — Sets the base font size of the converted rich text: Small (12px), Medium (14px, default), or Large (18px).
 
 **Detection**
@@ -83,6 +83,7 @@ The Settings window uses a sidebar layout with three tabs.
 **Support**
 
 - **Buy Me a Coffee** — Opens the support link in your browser.
+- **Report a Bug** / **Request a Feature** — Open a new GitHub issue from the bug-report or feature-request template.
 
 ---
 
@@ -114,7 +115,7 @@ The output uses a styled HTML template: system font (`-apple-system`), monospace
 
 ## What Gets Skipped
 
-Marksmith runs a 10-step guard pipeline and skips conversion if any guard trips:
+Before converting, Marksmith checks these guards and skips conversion if any trips:
 
 1. **App disabled** — Monitoring is off.
 2. **Clipboard unchanged** — No new copy event since the last check.
@@ -202,7 +203,7 @@ CPU usage is negligible (<1%) during idle polling. Conversion of typical Markdow
 ## Troubleshooting
 
 **Pasting still shows raw Markdown.**
-- Check the menu bar — is monitoring enabled (checkmark next to "Enabled")?
+- Check the menu bar — is monitoring enabled (the switch next to "Marksmith" is on)?
 - Wait half a second after copying before pasting. The conversion runs on a 0.5s timer.
 - Check the conversion count. If it's incrementing, conversion is happening but the target app may not accept rich text (e.g., a plain-text-only input field).
 - If the count isn't incrementing, the content may not score above the threshold. Lower the detection sensitivity, or check whether the text contains enough Markdown patterns (a single `-` or `*` without other signals won't score enough at the default threshold).
